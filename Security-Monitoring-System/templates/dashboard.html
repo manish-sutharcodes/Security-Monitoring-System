@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta http-equiv="refresh" content="10">
+</head>
+<body>
+
+<div class="main-container">
+
+    <h1 class="title">Security Monitoring Dashboard</h1>
+    
+    <div style="text-align:center; margin-bottom:20px;">
+    <a href="/simulate" class="btn investigate">Simulate Attack</a>
+</div>
+
+    <!-- Metrics Section -->
+    <div class="metrics-grid">
+        <div class="metric-card high">
+            <h2>{{ high_alerts }}</h2>
+            <p>High Alerts</p>
+        </div>
+
+        <div class="metric-card medium">
+            <h2>{{ medium_alerts }}</h2>
+            <p>Medium Alerts</p>
+        </div>
+
+        <div class="metric-card low">
+            <h2>{{ low_alerts }}</h2>
+            <p>Low Alerts</p>
+        </div>
+
+        <div class="metric-card total">
+            <h2>{{ total_logs }}</h2>
+            <p>Total Logs</p>
+        </div>
+    </div>
+
+    <!-- Alerts Table Section -->
+    <div class="alerts-section">
+        <h2>Recent Alerts</h2>
+
+        <table class="alerts-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Source IP</th>
+                    <th>Event</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for alert in recent_alerts %}
+                <tr>
+                    <td>{{ alert.timestamp[:19] }}</td>
+                    <td>{{ alert.ip }}</td>
+                    <td>{{ alert.event }}</td>
+                    <td class="{{ alert.severity|lower }}">
+                        {{ alert.severity }}
+                    </td>
+                    <td>{{ alert.status }}</td>
+                    <td>
+                        <a href="/alert/{{ alert.id }}">View</a>
+                        <a href="/update_status/{{ alert.id }}/Investigating" class="btn investigate">
+                            Investigate
+                        </a>
+                        <a href="/update_status/{{ alert.id }}/Resolved" class="btn resolve">
+                            Resolve
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+<script>
+setInterval(function() {
+    fetch('/dashboard')
+    .then(response => response.text())
+    .then(html => {
+        document.open();
+        document.write(html);
+        document.close();
+    });
+}, 10000);
+</script>
+</body>
+</html>

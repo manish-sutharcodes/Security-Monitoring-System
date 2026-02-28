@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alert Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+    <h1 class="title">Alert Investigation Panel</h1>
+
+    <div class="alert-detail-card">
+
+        <div class="detail-row">
+            <span>Alert ID:</span>
+            <strong>{{ alert.id }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Timestamp:</span>
+            <strong>{{ alert.timestamp }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Source IP:</span>
+            <strong>{{ alert.ip }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Event:</span>
+            <strong>{{ alert.event }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Severity:</span>
+            <strong class="{{ alert.severity|lower }}">
+                {{ alert.severity }}
+            </strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Status:</span>
+            <strong>{{ alert.status }}</strong>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/update_status/{{ alert.id }}/Investigating" class="btn investigate">
+                Investigate
+            </a>
+
+            <a href="/update_status/{{ alert.id }}/Resolved" class="btn resolve">
+                Resolve
+            </a>
+        </div>
+
+        <br>
+        <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+
+    </div>
+</div>
+
+</body>
+</html>
